@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATITHI | Luxury Dining & Delivery • Tarapur</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0C',
+            charcoal: '#131317',
+            cardbg: '#18181E',
+            gold: '#D4AF37',
+            goldlight: '#F3D06B',
+            ivory: '#F8F5F0',
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            playfair: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0A0A0C;
+      color: #F8F5F0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #D4AF37 0%, #F3D06B 50%, #B8860B 100%);
+    }
+    .gold-text {
+      background: linear-gradient(135deg, #F3D06B 0%, #D4AF37 60%, #B8860B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-card {
+      background: rgba(24, 24, 30, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased pb-28">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-gold/20">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-cinzel text-2xl sm:text-3xl font-extrabold tracking-widest gold-text">ATITHI</span>
+          <span class="text-xs px-2 py-0.5 rounded-full border border-gold/40 text-gold bg-gold/10">अतिथि</span>
+        </div>
+        <p class="text-[11px] text-gray-400 tracking-wider uppercase">Tarapur • Fine Dining & Delivery</p>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <a href="tel:+917870407092" class="px-3.5 py-2 rounded-full border border-gold/40 text-gold text-xs sm:text-sm font-semibold hover:bg-gold/10 transition flex items-center gap-1.5">
+          <span>📞</span> <span class="hidden sm:inline">078704 07092</span><span class="sm:hidden">Call</span>
+        </a>
+        <button onclick="toggleCart(true)" class="relative px-4 py-2 rounded-full gold-gradient text-obsidian text-xs sm:text-sm font-bold shadow-lg shadow-gold/20 hover:opacity-95 transition flex items-center gap-1.5">
+          <span>🛒 Cart</span>
+          <span id="nav-cart-count" class="bg-obsidian text-gold text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden border-b border-gold/15">
+    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1600&q=80')] bg-cover bg-center opacity-25"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/80 to-obsidian/60"></div>
+    
+    <div class="relative max-w-5xl mx-auto px-4 py-12 sm:py-16 text-center">
+      <p class="inline-block text-xs uppercase tracking-[0.25em] text-gold border border-gold/30 bg-gold/10 px-4 py-1.5 rounded-full mb-4">
+        Dine In • Take Away • Home Delivery
+      </p>
+      <h1 class="font-playfair text-4xl sm:text-6xl font-bold text-ivory leading-tight mb-3">
+        Khana Sirf Bhojan Nahi,<br/>
+        <span class="gold-text italic">Ek Anubhav Hai!</span>
+      </h1>
+      <p class="text-gray-300 text-sm sm:text-base max-w-xl mx-auto mb-6">
+        Har Bite, Ek Yaad! — Authentic Chinese, Royal Indian Main Course, Hyderabadi Biryani & Fresh Rolls in the heart of Tarapur.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="#menu-section" class="px-6 py-3 rounded-full gold-gradient text-obsidian font-bold text-sm shadow-lg shadow-gold/20 hover:scale-105 transition">
+          Explore Royal Menu
+        </a>
+        <a href="#location-section" class="px-6 py-3 rounded-full glass-card text-ivory font-semibold text-sm hover:border-gold transition">
+          📍 Visit Restaurant
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search & Veg/Non-Veg Filter Bar -->
+  <section id="menu-section" class="max-w-5xl mx-auto px-4 pt-8">
+    <div class="glass-card rounded-2xl p-4 mb-6 flex flex-col sm:flex-row gap-3 items-center justify-between">
+      <div class="relative w-full sm:w-96">
+        <input 
+          type="text" 
+          id="search-input" 
+          oninput="renderMenu()" 
+          placeholder="Search Biryani, Paneer, Chowmein, Roll..." 
+          class="w-full bg-obsidian/90 border border-gold/30 rounded-xl pl-10 pr-4 py-2.5 text-sm text-ivory placeholder-gray-500 focus:outline-none focus:border-gold"
+        />
+        <span class="absolute left-3.5 top-2.5 text-gray-400">🔍</span>
+      </div>
+
+      <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+        <button onclick="setDietFilter('all')" id="filter-all" class="px-4 py-2 rounded-xl text-xs font-bold border border-gold bg-gold text-obsidian transition">All Items</button>
+        <button onclick="setDietFilter('veg')" id="filter-veg" class="px-4 py-2 rounded-xl text-xs font-bold border border-green-500/40 text-green-400 bg-green-500/10 hover:bg-green-500/20 transition">🟢 Pure Veg</button>
+        <button onclick="setDietFilter('nonveg')" id="filter-nonveg" class="px-4 py-2 rounded-xl text-xs font-bold border border-red-500/40 text-red-400 bg-red-500/10 hover:bg-red-500/20 transition">🔴 Non-Veg</button>
+      </div>
+    </div>
+
+    <!-- Category Pills -->
+    <div id="category-tabs" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-4">
+      <!-- Dynamically populated -->
+    </div>
+
+    <!-- Menu Items Container -->
+    <div id="menu-container" class="space-y-10">
+      <!-- Dynamically populated -->
+    </div>
+  </section>
+
+  <!-- Location & Footer -->
+  <footer id="location-section" class="max-w-5xl mx-auto px-4 mt-16">
+    <div class="glass-card rounded-3xl p-6 sm:p-8 border border-gold/30">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-gold font-semibold">Khushiyon Ka Adda</span>
+          <h2 class="font-cinzel text-3xl font-bold gold-text mt-1 mb-3">ATITHI RESTAURANT</h2>
+          <p class="text-gray-300 text-sm leading-relaxed mb-4">
+            <strong class="text-ivory">Address:</strong> Bus Stand, Opposite Bank of India, Professors Colony, Tarapur, Bihar 813221
+          </p>
+          <p class="text-gray-300 text-sm mb-6">
+            <strong class="text-ivory">Order & Table Booking:</strong> <a href="tel:+917870407092" class="text-gold font-bold underline">+91 78704 07092</a>
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="tel:+917870407092" class="px-5 py-2.5 rounded-xl gold-gradient text-obsidian font-bold text-sm">
+              📞 Call Now
+            </a>
+            <a href="https://wa.me/917870407092?text=Hello%20Atithi%20Restaurant%2C%20I%20want%20to%20place%20an%20order." target="_blank" class="px-5 py-2.5 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold text-sm transition">
+              💬 WhatsApp Us
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Atithi+Restaurant+Bus+Stand+Tarapur+Bihar+813221" target="_blank" class="px-5 py-2.5 rounded-xl border border-gold/40 text-gold font-semibold text-sm hover:bg-gold/10 transition">
+              🗺️ Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="bg-obsidian/80 rounded-2xl p-5 border border-gold/20 space-y-3 text-sm">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🌿</span>
+            <div>
+              <h4 class="font-bold text-ivory">100% Fresh Ingredients</h4>
+              <p class="text-xs text-gray-400">Prepared fresh on every order with authentic spices.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">👨‍🍳</span>
+            <div>
+              <h4 class="font-bold text-ivory">Hygienic Royal Kitchen</h4>
+              <p class="text-xs text-gray-400">Clean, safe & family-friendly dining ambiance in Tarapur.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🛵</span>
+            <div>
+              <h4 class="font-bold text-ivory">Fast Home Delivery</h4>
+              <p class="text-xs text-gray-400">Hot & fresh food delivered right to your doorstep.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="text-center text-xs text-gray-500 mt-6">© 2026 ATITHI Restaurant, Tarapur. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Sticky Bottom Cart Bar -->
+  <div id="bottom-cart-bar" class="fixed bottom-4 left-4 right-4 max-w-3xl mx-auto z-40 hidden">
+    <button onclick="toggleCart(true)" class="w-full gold-gradient text-obsidian rounded-2xl px-5 py-3.5 shadow-2xl shadow-gold/30 flex items-center justify-between font-bold">
+      <div class="flex items-center gap-2.5">
+        <span id="bar-item-count" class="bg-obsidian text-gold text-xs px-2.5 py-1 rounded-lg">0 Items</span>
+        <span class="text-sm sm:text-base">Total: ₹<span id="bar-total-price">0</span></span>
+      </div>
+      <span class="text-sm sm:text-base flex items-center gap-1">Proceed to WhatsApp Order →</span>
+    </button>
+  </div>
+
+  <!-- Slide-out Cart & WhatsApp Checkout Drawer -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-charcoal border-l border-gold/30 flex flex-col">
+      <!-- Drawer Header -->
+      <div class="p-5 border-b border-gold/20 flex items-center justify-between">
+        <div>
+          <h3 class="font-cinzel text-xl font-bold gold-text">Your Order Summary</h3>
+          <p class="text-xs text-gray-400">Direct WhatsApp Checkout • ATITHI</p>
+        </div>
+        <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-obsidian border border-gold/30 text-gold flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cart-items-list" class="flex-1 overflow-y-auto p-5 space-y-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Checkout Form -->
+      <div class="p-5 border-t border-gold/20 bg-obsidian/90 space-y-3">
+        <div class="flex justify-between text-base font-bold text-ivory">
+          <span>Grand Total</span>
+          <span class="text-gold text-xl">₹<span id="drawer-total-price">0</span></span>
+        </div>
+
+        <input type="text" id="cust-name" placeholder="Your Name *" class="w-full bg-charcoal border border-gold/30 rounded-xl px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-gold" />
+        
+        <select id="order-type" onchange="toggleAddressField()" class="w-full bg-charcoal border border-gold/30 rounded-xl px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-gold">
+          <option value="Home Delivery">🛵 Home Delivery (Tarapur)</option>
+          <option value="Take Away">🛍️ Take Away (Self Pickup)</option>
+          <option value="Dine In">🍽️ Dine In (At Restaurant)</option>
+        </select>
+
+        <input type="text" id="cust-address" placeholder="Delivery Address / Landmark in Tarapur *" class="w-full bg-charcoal border border-gold/30 rounded-xl px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-gold" />
+
+        <button onclick="sendWhatsAppOrder()" class="w-full py-3.5 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
+          <span>📲 Send Order on WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MENU_DATA = [
+      {
+        category: "CHOWMEIN",
+        tagline: "Noodles that never disappoint!",
+        items: [
+          { name: "Veg Chowmein", type: "veg", full: 70, half: 50 },
+          { name: "Paneer Chowmein", type: "veg", full: 180, half: 100 },
+          { name: "Chicken Chowmein", type: "nonveg", full: 70, half: 50 },
+          { name: "Egg Chowmein", type: "nonveg", full: 60, half: 50 },
+          { name: "Double Egg Chowmein", type: "nonveg", full: 70 },
+          { name: "Schezwan Veg Chowmein", type: "veg", full: 110 },
+          { name: "Schezwan Egg Chowmein", type: "nonveg", full: 100 },
+          { name: "Schezwan Chicken Chowmein", type: "nonveg", full: 80 },
+          { name: "Schezwan Egg Chicken Chowmein", type: "nonveg", full: 100 },
+          { name: "Chicken Pakoda Chowmein (Bone)", type: "nonveg", full: 120 },
+          { name: "Chicken Pakoda Chowmein (Boneless)", type: "nonveg", full: 150 }
+        ]
+      },
+      {
+        category: "FRIED RICE",
+        tagline: "Simple Food, Great Taste!",
+        items: [
+          { name: "Veg Fried Rice", type: "veg", full: 100, half: 60 },
+          { name: "Paneer Fried Rice", type: "veg", full: 120, half: 70 },
+          { name: "Chicken Fried Rice", type: "nonveg", full: 130 },
+          { name: "Egg Fried Rice", type: "nonveg", full: 120 },
+          { name: "Chicken Egg Fried Rice", type: "nonveg", full: 140 },
+          { name: "Schezwan Fried Rice", type: "veg", full: 100 },
+          { name: "Jeera Rice", type: "veg", full: 80 },
+          { name: "Mushroom Fried Rice", type: "veg", full: 120 },
+          { name: "Schezwan Mushroom Fried Rice", type: "veg", full: 140 },
+          { name: "Mix Veg Fried Rice", type: "veg", full: 130 },
+          { name: "Plain Rice", type: "veg", full: 50 }
+        ]
+      },
+      {
+        category: "BIRYANI",
+        tagline: "Biryani Makes Everything Better!",
+        items: [
+          { name: "Hyderabadi Chicken Dum Biryani", type: "nonveg", full: 150 },
+          { name: "Egg Biryani", type: "nonveg", full: 120 },
+          { name: "Fry Piece Chicken Biryani", type: "nonveg", full: 160 },
+          { name: "Chicken 65 Biryani (Boneless)", type: "nonveg", full: 170 },
+          { name: "Veg Biryani", type: "veg", full: 120 },
+          { name: "Paneer Biryani", type: "veg", full: 150 },
+          { name: "Mutton Biryani", type: "nonveg", full: 250 }
+        ]
+      },
+      {
+        category: "VEG STARTERS",
+        tagline: "Crispy, Spicy & Absolutely Delicious!",
+        items: [
+          { name: "Veg Manchurian", type: "veg", full: 100, half: 60 },
+          { name: "Paneer Chilli", type: "veg", full: 120, half: 70 },
+          { name: "Paneer Majestic", type: "veg", full: 150 },
+          { name: "Paneer Popcorn", type: "veg", full: 140 },
+          { name: "Paneer Pakoda", type: "veg", full: 100 },
+          { name: "Paneer 65", type: "veg", full: 130 },
+          { name: "Mushroom Chilli", type: "veg", full: 120, half: 70 },
+          { name: "Mushroom Manchurian", type: "veg", full: 120 },
+          { name: "Mushroom Do Pyaza", type: "veg", full: 120 },
+          { name: "Babycorn Chilli", type: "veg", full: 140, half: 80 },
+          { name: "Crispy Babycorn", type: "veg", full: 150, half: 80 },
+          { name: "Honey Chilli Potato", type: "veg", full: 100, half: 60 },
+          { name: "Mix Veg", type: "veg", full: 200, half: 120 },
+          { name: "Aloo 65", type: "veg", full: 80 },
+          { name: "Gobi 65", type: "veg", full: 100 },
+          { name: "Veg Omelette", type: "veg", full: 60 }
+        ]
+      },
+      {
+        category: "NON-VEG STARTERS",
+        tagline: "Non-Veg Ka Asli Zayka!",
+        items: [
+          { name: "Chicken Manchurian", type: "nonveg", full: 180, half: 100 },
+          { name: "Chilli Chicken", type: "nonveg", full: 180, half: 100 },
+          { name: "Chicken 65", type: "nonveg", full: 180, half: 100 },
+          { name: "Chicken Majestic", type: "nonveg", full: 220 },
+          { name: "Chicken Lollipop
