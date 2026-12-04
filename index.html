@@ -27,17 +27,6 @@
 <body class="pb-28">
   <div style="background: #d4af37; color: #000000; text-align: center; padding: 8px; font-weight: bold; font-size: 13px; position: sticky; top: 0; z-index: 9999;">
     ⚠️ DEMO PREVIEW • Activation Pending for Atithi Restaurant
-      <div id="admin-banner" class="hidden bg-emerald-950/95 border-b border-emerald-400/40 px-4 py-3 sticky top-9 z-50 backdrop-blur-md">
-    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <span class="text-xs sm:text-sm font-bold text-emerald-300">🟢 OWNER ADMIN MODE ON</span>
-      <div class="flex items-center gap-2">
-        <button onclick="openDishModal()" class="px-3.5 py-1.5 rounded-lg gold-gradient text-obsidian font-extrabold text-xs">+ Nayi Dish Jodein</button>
-        <button onclick="resetMenuDefault()" class="px-3 py-1.5 rounded-lg bg-white/10 text-gray-200 text-xs">Reset</button>
-        <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-bold">Exit</button>
-      </div>
-    </div>
-  </div>
-
   </div>
   <!-- Ultra-Luxury Royal Hero Section (Outclasses Cafe 007) -->
 
@@ -210,34 +199,6 @@
        style="background: linear-gradient(135deg, #D4AF37, #B8860B); color: #000;"
        class="inline-block mt-5 px-6 py-3 rounded-full font-bold text-sm shadow-md">
        📍 Google Maps Par Rasta Dekhein
-          <div class="mt-10 pt-6 border-t border-white/10 text-center">
-      <button onclick="loginAdmin()" class="text-xs text-gray-500 hover:text-gold px-3 py-1.5 rounded-full border border-white/10">🔒 Owner Admin Login</button>
-    </div>
-  </section>
-</footer>
-
-<div id="dish-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
-  <div onclick="closeDishModal()" class="absolute inset-0 bg-black/85"></div>
-  <div class="relative w-full max-w-md bg-charcoal border border-gold/40 rounded-2xl p-5 space-y-3 shadow-2xl">
-    <div class="flex items-center justify-between border-b border-gold/20 pb-2">
-      <h3 id="dish-modal-title" class="font-cinzel text-lg font-bold gold-text">Nayi Dish Jodein</h3>
-      <button onclick="closeDishModal()" class="w-7 h-7 rounded-full bg-obsidian text-gold font-bold">✕</button>
-    </div>
-    <select id="dish-cat" class="w-full bg-obsidian border border-gold/30 rounded-xl px-3 py-2 text-sm text-ivory"></select>
-    <input type="text" id="dish-name" oninput="previewAutoDishImage()" placeholder="Dish Ka Naam (Photo apne aap jud jayegi)" class="w-full bg-obsidian border border-gold/30 rounded-xl px-3 py-2 text-sm text-ivory" />
-    <div class="grid grid-cols-3 gap-2">
-      <select id="dish-veg" class="bg-obsidian border border-gold/30 rounded-xl px-2 py-2 text-xs text-ivory"><option value="1">🟢 Veg</option><option value="0">🔴 Non-Veg</option></select>
-      <input type="number" id="dish-full" placeholder="Full ₹ *" class="bg-obsidian border border-gold/30 rounded-xl px-3 py-2 text-sm text-ivory" />
-      <input type="number" id="dish-half" placeholder="Half ₹" class="bg-obsidian border border-gold/30 rounded-xl px-3 py-2 text-sm text-ivory" />
-    </div>
-    <div class="bg-obsidian/80 border border-gold/20 rounded-xl p-2.5 flex items-center gap-3">
-      <img id="dish-img-preview" src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=300&q=80" class="w-14 h-14 rounded-lg object-cover shrink-0" />
-      <div class="flex-1"><p class="text-[11px] text-gold font-semibold">✨ Auto Photo / Gallery Se Chunein:</p><input type="file" id="dish-img-file" accept="image/*" onchange="handleDishFileUpload(event)" class="text-[10px] text-gray-300 mt-1" /></div>
-    </div>
-    <button onclick="saveDishItem()" class="w-full py-2.5 rounded-xl gold-gradient text-obsidian font-extrabold text-sm">✅ Save Dish</button>
-  </div>
-</div>
-
     </a>
   </section>
 
@@ -275,124 +236,128 @@
     </div>
   </div>
 <script>
-   <script>
-  const DEFAULT_M = [
-    ["CHOWMEIN","Noodles that never disappoint!","https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=500&q=80",[
-      ["Veg Chowmein",1,70,50],["Paneer Chowmein",1,180,100],["Chicken Chowmein",0,70,50],["Egg Chowmein",0,60,50],["Double Egg Chowmein",0,70,0],["Schezwan Veg Chowmein",1,110,0],["Schezwan Egg Chowmein",0,100,0],["Schezwan Chicken Chowmein",0,80,0],["Schezwan Egg Chicken Chowmein",0,100,0],["Chicken Pakoda Chowmein (Bone)",0,120,0],["Chicken Pakoda Chowmein (Boneless)",0,150,0]
-    ]],
-    ["FRIED RICE","Simple Food, Great Taste!","https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=500&q=80",[
-      ["Veg Fried Rice",1,100,60],["Paneer Fried Rice",1,120,70],["Chicken Fried Rice",0,130,0],["Egg Fried Rice",0,120,0],["Chicken Egg Fried Rice",0,140,0],["Schezwan Fried Rice",1,100,0],["Jeera Rice",1,80,0],["Mushroom Fried Rice",1,120,0],["Schezwan Mushroom Fried Rice",1,140,0],["Mix Veg Fried Rice",1,130,0],["Plain Rice",1,50,0]
-    ]],
-    ["BIRYANI","Biryani Makes Everything Better!","https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=500&q=80",[
-      ["Hyderabadi Chicken Dum Biryani",0,150,0],["Egg Biryani",0,120,0],["Fry Piece Chicken Biryani",0,160,0],["Chicken 65 Biryani (Boneless)",0,170,0],["Veg Biryani",1,120,0],["Paneer Biryani",1,150,0],["Mutton Biryani",0,250,0]
-    ]],
-    ["VEG STARTERS","Crispy, Spicy & Absolutely Delicious!","https://images.unsplash.com/photo-1626776876729-bab4369a5a5a?auto=format&fit=crop&w=500&q=80",[
-      ["Veg Manchurian",1,100,60],["Paneer Chilli",1,120,70],["Paneer Majestic",1,150,0],["Paneer Popcorn",1,140,0],["Paneer Pakoda",1,100,0],["Paneer 65",1,130,0],["Mushroom Chilli",1,120,70],["Mushroom Manchurian",1,120,0],["Mushroom Do Pyaza",1,120,0],["Babycorn Chilli",1,140,80],["Crispy Babycorn",1,150,80],["Honey Chilli Potato",1,100,60],["Mix Veg",1,200,120],["Aloo 65",1,80,0],["Gobi 65",1,100,0],["Veg Omelette",1,60,0]
-    ]],
-    ["NON-VEG STARTERS","Non-Veg Ka Asli Zayka!","https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=500&q=80",[
-      ["Chicken Manchurian",0,180,100],["Chilli Chicken",0,180,100],["Chicken 65",0,180,100],["Chicken Majestic",0,220,0],["Chicken Lollipop",0,250,0],["Chicken 555",0,220,0],["Chicken Popcorn",0,240,0],["Chicken Fingers",0,240,0],["Chicken Pakoda (Bone)",0,120,0],["Chicken Pakoda (Boneless)",0,150,0]
-    ]],
-    ["ROLLS","Roll Khao, Khush Raho!","https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=500&q=80",[
-      ["Veg Roll",1,50,0],["Paneer Roll",1,70,0],["Chicken Roll",0,70,0],["Egg Roll",0,50,0],["Double Egg Roll",0,60,0],["Double Chicken Roll",0,80,0],["Double Egg Chicken Roll",0,90,0]
-    ]],
-    ["SOUP","Soup for a Better You!","https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=500&q=80",[
-      ["Veg Manchow Soup",1,50,0],["Lemon Coriander Soup",1,60,0],["Veg Hot & Sour Soup",1,70,0],["Tomato Soup",1,80,0],["Chicken Hot & Sour Soup",0,80,0],["Lemon Chicken Coriander Soup",0,80,0]
-    ]],
-    ["VEG MAIN COURSE","Desi Taste, Pure Veg Delight!","https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=500&q=80",[
-      ["Paneer Butter Masala",1,180,100],["Kadhai Paneer",1,200,120],["Paneer Do Pyaza",1,200,120],["Paneer Masala",1,200,120],["Matar Paneer",1,200,120],["Palak Paneer",1,220,0],["Mushroom Masala",1,220,0],["Mushroom Kadhai",1,220,0],["Mushroom Do Pyaza",1,220,0],["Mix Veg",1,200,120],["Paneer Bhurji",1,220,0]
-    ]],
-    ["NON-VEG MAIN COURSE","Khao Dil Se!","https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=500&q=80",[
-      ["Kadhai Chicken (4 pcs)",0,220,0],["Butter Chicken (4 pcs)",0,240,0],["Chicken Masala (4 pcs)",0,200,0],["Chicken Do Pyaza (4 pcs)",0,200,0],["Dehati Chicken (4 pcs)",0,220,0],["Egg Curry (2 pcs)",0,80,0],["Chicken Keema",0,220,0]
-    ]],
-    ["RICE AND ROTI","Simple Sides, Perfect Saath!","https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=500&q=80",[
-      ["Plain Rice",1,50,0],["Jeera Rice",1,80,0],["Tawa Roti",1,10,0],["Butter Roti",1,15,0]
-    ]]
-  ];
+    const M = [
+      ["CHOWMEIN","Noodles that never disappoint!","https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=500&q=80",[
+        ["Veg Chowmein",1,70,50],["Paneer Chowmein",1,180,100],["Chicken Chowmein",0,70,50],["Egg Chowmein",0,60,50],["Double Egg Chowmein",0,70,0],["Schezwan Veg Chowmein",1,110,0],["Schezwan Egg Chowmein",0,100,0],["Schezwan Chicken Chowmein",0,80,0],["Schezwan Egg Chicken Chowmein",0,100,0],["Chicken Pakoda Chowmein (Bone)",0,120,0],["Chicken Pakoda Chowmein (Boneless)",0,150,0]
+      ]],
+      ["FRIED RICE","Simple Food, Great Taste!","https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=500&q=80",[
+        ["Veg Fried Rice",1,100,60],["Paneer Fried Rice",1,120,70],["Chicken Fried Rice",0,130,0],["Egg Fried Rice",0,120,0],["Chicken Egg Fried Rice",0,140,0],["Schezwan Fried Rice",1,100,0],["Jeera Rice",1,80,0],["Mushroom Fried Rice",1,120,0],["Schezwan Mushroom Fried Rice",1,140,0],["Mix Veg Fried Rice",1,130,0],["Plain Rice",1,50,0]
+      ]],
+      ["BIRYANI","Biryani Makes Everything Better!","https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=500&q=80",[
+        ["Hyderabadi Chicken Dum Biryani",0,150,0],["Egg Biryani",0,120,0],["Fry Piece Chicken Biryani",0,160,0],["Chicken 65 Biryani (Boneless)",0,170,0],["Veg Biryani",1,120,0],["Paneer Biryani",1,150,0],["Mutton Biryani",0,250,0]
+      ]],
+      ["VEG STARTERS","Crispy, Spicy & Absolutely Delicious!","https://images.unsplash.com/photo-1626776876729-bab4369a5a5a?auto=format&fit=crop&w=500&q=80",[
+        ["Veg Manchurian",1,100,60],["Paneer Chilli",1,120,70],["Paneer Majestic",1,150,0],["Paneer Popcorn",1,140,0],["Paneer Pakoda",1,100,0],["Paneer 65",1,130,0],["Mushroom Chilli",1,120,70],["Mushroom Manchurian",1,120,0],["Mushroom Do Pyaza",1,120,0],["Babycorn Chilli",1,140,80],["Crispy Babycorn",1,150,80],["Honey Chilli Potato",1,100,60],["Mix Veg",1,200,120],["Aloo 65",1,80,0],["Gobi 65",1,100,0],["Veg Omelette",1,60,0]
+      ]],
+      ["NON-VEG STARTERS","Non-Veg Ka Asli Zayka!","https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=500&q=80",[
+        ["Chicken Manchurian",0,180,100],["Chilli Chicken",0,180,100],["Chicken 65",0,180,100],["Chicken Majestic",0,220,0],["Chicken Lollipop",0,250,0],["Chicken 555",0,220,0],["Chicken Popcorn",0,240,0],["Chicken Fingers",0,240,0],["Chicken Pakoda (Bone)",0,120,0],["Chicken Pakoda (Boneless)",0,150,0]
+      ]],
+      ["ROLLS","Roll Khao, Khush Raho!","https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=500&q=80",[
+        ["Veg Roll",1,50,0],["Paneer Roll",1,70,0],["Chicken Roll",0,70,0],["Egg Roll",0,50,0],["Double Egg Roll",0,60,0],["Double Chicken Roll",0,80,0],["Double Egg Chicken Roll",0,90,0]
+      ]],
+      ["SOUP","Soup for a Better You!","https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=500&q=80",[
+        ["Veg Manchow Soup",1,50,0],["Lemon Coriander Soup",1,60,0],["Veg Hot & Sour Soup",1,70,0],["Tomato Soup",1,80,0],["Chicken Hot & Sour Soup",0,80,0],["Lemon Chicken Coriander Soup",0,80,0]
+      ]],
+      ["VEG MAIN COURSE","Desi Taste, Pure Veg Delight!","https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=500&q=80",[
+        ["Paneer Butter Masala",1,180,100],["Kadhai Paneer",1,200,120],["Paneer Do Pyaza",1,200,120],["Paneer Masala",1,200,120],["Matar Paneer",1,200,120],["Palak Paneer",1,220,0],["Mushroom Masala",1,220,0],["Mushroom Kadhai",1,220,0],["Mushroom Do Pyaza",1,220,0],["Mix Veg",1,200,120],["Paneer Bhurji",1,220,0]
+      ]],
+      ["NON-VEG MAIN COURSE","Khao Dil Se!","https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=500&q=80",[
+        ["Kadhai Chicken (4 pcs)",0,220,0],["Butter Chicken (4 pcs)",0,240,0],["Chicken Masala (4 pcs)",0,200,0],["Chicken Do Pyaza (4 pcs)",0,200,0],["Dehati Chicken (4 pcs)",0,220,0],["Egg Curry (2 pcs)",0,80,0],["Chicken Keema",0,220,0]
+      ]],
+      ["RICE AND ROTI","Simple Sides, Perfect Saath!","https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=500&q=80",[
+        ["Plain Rice",1,50,0],["Jeera Rice",1,80,0],["Tawa Roti",1,10,0],["Butter Roti",1,15,0]
+      ]]
+    ];
 
-  let M = JSON.parse(localStorage.getItem('atithi_menu_v1')) || JSON.parse(JSON.stringify(DEFAULT_M));
-  let activeCat = "ALL", diet = "all", cart = {}, isAdmin = false, editTarget = null, uploadedImgData = "";
-  const saveMenu = () => localStorage.setItem('atithi_menu_v1', JSON.stringify(M));
+    let activeCat = "ALL", diet = "all", cart = {};
 
-  function getAutoDishImage(name, catImg) {
-    const n = (name || "").toLowerCase();
-    const map = [[["biryani","pulao"],"1563379091339-03b21ab4a4f8"],[["paneer"],"1631452180519-c014fe946bc7"],[["chowmein","noodle"],"1585032226651-759b368d7246"],[["roll","wrap"],"1626700051175-6818013e1d4f"],[["soup"],"1547592166-23ac45744acd"],[["rice"],"1603133872878-684f208fb84b"],[["roti","naan"],"1601050690597-df0568f70950"],[["lollipop","pakoda","65","chilli","manchurian"],"1608039829572-78524f79c4c7"],[["chicken","mutton","egg"],"1603894584373-5ac82b2ae398"],[["mushroom","babycorn","aloo","gobi","veg"],"1626776876729-bab4369a5a5a"]];
-    for (const [keys, id] of map) if (keys.some(k => n.includes(k))) return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=500&q=80`;
-    return catImg;
-  }
-
-  function loginAdmin() {
-    if (prompt("Owner Password dalein:") === "-2295") { isAdmin = true; document.getElementById("admin-banner").classList.remove("hidden"); renderMenu(); window.scrollTo({top: document.getElementById("menu-section").offsetTop - 60, behavior: 'smooth'}); }
-    else alert("Galat Password!");
-  }
-  function logoutAdmin() { isAdmin = false; document.getElementById("admin-banner").classList.add("hidden"); renderMenu(); }
-  function resetMenuDefault() { if (confirm("Menu reset karein?")) { localStorage.removeItem('atithi_menu_v1'); M = JSON.parse(JSON.stringify(DEFAULT_M)); renderTabs(); renderMenu(); } }
-
-  function openDishModal(cIdx = null, iIdx = null) {
-    editTarget = (cIdx !== null && iIdx !== null) ? { cIdx, iIdx } : null; uploadedImgData = "";
-    document.getElementById("dish-cat").innerHTML = M.map((c, i) => `<option value="${i}">${c[0]}</option>`).join('');
-    if (editTarget) {
-      const it = M[cIdx][3][iIdx];
-      document.getElementById("dish-modal-title").innerText = "Dish Edit Karein";
-      document.getElementById("dish-cat").value = cIdx; document.getElementById("dish-name").value = it[0];
-      document.getElementById("dish-veg").value = it[1]; document.getElementById("dish-full").value = it[2]; document.getElementById("dish-half").value = it[3] || "";
-      document.getElementById("dish-img-preview").src = it[4] || getAutoDishImage(it[0], M[cIdx][2]);
-    } else {
-      document.getElementById("dish-modal-title").innerText = "Nayi Dish Jodein";
-      document.getElementById("dish-name").value = ""; document.getElementById("dish-full").value = ""; document.getElementById("dish-half").value = "";
-      previewAutoDishImage();
+    function renderTabs() {
+      const cats = ["ALL", ...M.map(c => c[0])];
+      document.getElementById("category-tabs").innerHTML = cats.map(c => `<button onclick="activeCat='${c}';renderTabs();renderMenu()" class="whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold ${activeCat===c?'gold-gradient text-obsidian':'glass-card text-gray-300'}">${c}</button>`).join('');
     }
-    document.getElementById("dish-modal").classList.remove("hidden");
-  }
-  const closeDishModal = () => document.getElementById("dish-modal").classList.add("hidden");
-  function previewAutoDishImage() { if (!uploadedImgData) { const c = +document.getElementById("dish-cat").value; document.getElementById("dish-img-preview").src = getAutoDishImage(document.getElementById("dish-name").value, M[c][2]); } }
-  function handleDishFileUpload(e) { const f = e.target.files[0]; if (f) { const r = new FileReader(); r.onload = ev => { uploadedImgData = ev.target.result; document.getElementById("dish-img-preview").src = uploadedImgData; }; r.readAsDataURL(f); } }
 
-  function saveDishItem() {
-    const c = +document.getElementById("dish-cat").value, name = document.getElementById("dish-name").value.trim(), veg = +document.getElementById("dish-veg").value, full = +document.getElementById("dish-full").value, half = +document.getElementById("dish-half").value || 0;
-    if (!name || !full) return alert("Naam aur Full price dalein!");
-    const entry = [name, veg, full, half, uploadedImgData || getAutoDishImage(name, M[c][2])];
-    if (editTarget) { if (editTarget.cIdx === c) M[c][3][editTarget.iIdx] = entry; else { M[editTarget.cIdx][3].splice(editTarget.iIdx, 1); M[c][3].push(entry); } }
-    else M[c][3].unshift(entry);
-    saveMenu(); closeDishModal(); renderMenu();
-  }
-  function deleteDishItem(c, i) { if (confirm(`"${M[c][3][i][0]}" hatayein?`)) { M[c][3].splice(i, 1); saveMenu(); renderMenu(); } }
+    function setDiet(d) {
+      diet = d;
+      ['all','veg','nonveg'].forEach(x => {
+        document.getElementById('btn-'+x).className = x===d ? "px-4 py-2 rounded-xl text-xs font-bold bg-gold text-obsidian" : "px-4 py-2 rounded-xl text-xs font-bold border border-gold/30 text-gray-300";
+      });
+      renderMenu();
+    }
 
-  function renderTabs() { document.getElementById("category-tabs").innerHTML = ["ALL", ...M.map(c => c[0])].map(c => `<button onclick="activeCat='${c}';renderTabs();renderMenu()" class="whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold ${activeCat===c?'gold-gradient text-obsidian':'glass-card text-gray-300'}">${c}</button>`).join(''); }
-  function setDiet(d) { diet = d; ['all','veg','nonveg'].forEach(x => document.getElementById('btn-'+x).className = x===d ? "px-4 py-2 rounded-xl text-xs font-bold bg-gold text-obsidian" : "px-4 py-2 rounded-xl text-xs font-bold border border-gold/30 text-gray-300"); renderMenu(); }
-  function btnCtrl(name, p, price, qty) { const n = name.replace(/'/g, "\\'"); return qty===0 ? `<button onclick="upd('${n}','${p}',${price},1)" class="px-2.5 py-1 rounded-lg bg-gold/20 text-gold hover:bg-gold hover:text-obsidian text-xs font-bold">+ Add</button>` : `<div class="flex items-center gap-2"><button onclick="upd('${n}','${p}',${price},-1)" class="w-6 h-6 rounded bg-gold/20 text-gold font-bold text-xs">-</button><span class="text-xs font-bold">${qty}</span><button onclick="upd('${n}','${p}',${price},1)" class="w-6 h-6 rounded bg-gold text-obsidian font-bold text-xs">+</button></div>`; }
+    function btnCtrl(name, p, price, qty) {
+      const n = name.replace(/'/g, "\\'");
+      return qty===0 ? `<button onclick="upd('${n}','${p}',${price},1)" class="px-2.5 py-1 rounded-lg bg-gold/20 text-gold hover:bg-gold hover:text-obsidian text-xs font-bold">+ Add</button>`
+        : `<div class="flex items-center gap-2"><button onclick="upd('${n}','${p}',${price},-1)" class="w-6 h-6 rounded bg-gold/20 text-gold font-bold text-xs">-</button><span class="text-xs font-bold">${qty}</span><button onclick="upd('${n}','${p}',${price},1)" class="w-6 h-6 rounded bg-gold text-obsidian font-bold text-xs">+</button></div>`;
+    }
 
-  function renderMenu() {
-    const q = document.getElementById("search-input").value.toLowerCase();
-    document.getElementById("menu-container").innerHTML = M.map(([cat, tag, img, items], cIdx) => {
-      if (activeCat !== "ALL" && activeCat !== cat) return '';
-      const list = items.map((item, iIdx) => ({ item, iIdx })).filter(({ item: [name, isVeg] }) => name.toLowerCase().includes(q) && (diet==='all' || (diet==='veg'&&isVeg===1) || (diet==='nonveg'&&isVeg===0)));
-      if (!list.length) return '';
-      return `<div><div class="relative rounded-2xl overflow-hidden mb-5 border border-gold/30 h-32 sm:h-40 flex items-end p-4"><img src="${img}" class="absolute inset-0 w-full h-full object-cover opacity-55" /><div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/50 to-transparent"></div><div class="relative z-10 border-l-4 border-gold pl-3"><h3 class="font-cinzel text-2xl sm:text-3xl font-bold gold-text">${cat}</h3><p class="text-xs sm:text-sm text-gray-200 italic">${tag}</p></div></div>
-      <div class="grid sm:grid-cols-2 gap-3.5">${list.map(({ item: [name, isVeg, full, half, cImg], iIdx }) => {
-        const dot = isVeg ? `<span class="w-3.5 h-3.5 border border-green-500 flex items-center justify-center shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-green-500"></span></span>` : `<span class="w-3.5 h-3.5 border border-red-500 flex items-center justify-center shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span></span>`;
-        const adm = isAdmin ? `<div class="flex gap-1.5 mt-2 pt-2 border-t border-white/10"><button onclick="openDishModal(${cIdx},${iIdx})" class="px-2 py-0.5 rounded bg-blue-600/30 text-blue-300 text-[11px] font-bold">✏️ Edit</button><button onclick="deleteDishItem(${cIdx},${iIdx})" class="px-2 py-0.5 rounded bg-red-600/30 text-red-300 text-[11px] font-bold">🗑️ Hatayein</button></div>` : '';
-        return `<div class="glass-card rounded-2xl p-3.5 flex gap-3.5 items-center"><img src="${cImg || getAutoDishImage(name, img)}" class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover border border-gold/25 shrink-0" /><div class="flex-1 min-w-0"><div class="flex items-center gap-2 mb-2.5">${dot}<h4 class="font-semibold text-ivory text-sm sm:text-base truncate">${name}</h4></div><div class="flex flex-wrap items-center gap-2">${half?`<div class="flex items-center gap-1.5 bg-obsidian px-2 py-1 rounded-lg border border-gold/20"><span class="text-[11px] text-gray-400">Half <strong class="text-gold">₹${half}</strong></span>${btnCtrl(name,'Half',half,cart[name+'|Half']?.qty||0)}</div>`:''}<div class="flex items-center gap-1.5 bg-obsidian px-2 py-1 rounded-lg border border-gold/20"><span class="text-[11px] text-gray-400">${half?'Full':'Price'} <strong class="text-gold">₹${full}</strong></span>${btnCtrl(name,'Full',full,cart[name+'|Full']?.qty||0)}</div></div>${adm}</div></div>`;
-      }).join('')}</div></div>`;
-    }).join('') || `<p class="text-center text-gray-400 py-10">No items found.</p>`;
-  }
+    function renderMenu() {
+      const q = document.getElementById("search-input").value.toLowerCase();
+      document.getElementById("menu-container").innerHTML = M.map(([cat, tag, img, items]) => {
+        if (activeCat !== "ALL" && activeCat !== cat) return '';
+        const list = items.filter(([name, isVeg]) => name.toLowerCase().includes(q) && (diet==='all' || (diet==='veg'&&isVeg===1) || (diet==='nonveg'&&isVeg===0)));
+        if (!list.length) return '';
+        return `<div>
+          <div class="relative rounded-2xl overflow-hidden mb-5 border border-gold/30 h-32 sm:h-40 flex items-end p-4">
+            <img src="${img}" class="absolute inset-0 w-full h-full object-cover opacity-55" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/50 to-transparent"></div>
+            <div class="relative z-10 border-l-4 border-gold pl-3">
+              <h3 class="font-cinzel text-2xl sm:text-3xl font-bold gold-text">${cat}</h3>
+              <p class="text-xs sm:text-sm text-gray-200 italic">${tag}</p>
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3.5">${list.map(([name, isVeg, full, half]) => {
+            const dot = isVeg ? `<span class="w-3.5 h-3.5 border border-green-500 flex items-center justify-center shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-green-500"></span></span>` : `<span class="w-3.5 h-3.5 border border-red-500 flex items-center justify-center shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span></span>`;
+            return `<div class="glass-card rounded-2xl p-3.5 flex gap-3.5 items-center">
+              <img src="${img}" class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover border border-gold/25 shrink-0" />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 mb-2.5">${dot}<h4 class="font-semibold text-ivory text-sm sm:text-base truncate">${name}</h4></div>
+                <div class="flex flex-wrap items-center gap-2">
+                  ${half?`<div class="flex items-center gap-1.5 bg-obsidian px-2 py-1 rounded-lg border border-gold/20"><span class="text-[11px] text-gray-400">Half <strong class="text-gold">₹${half}</strong></span>${btnCtrl(name,'Half',half,cart[name+'|Half']?.qty||0)}</div>`:''}
+                  <div class="flex items-center gap-1.5 bg-obsidian px-2 py-1 rounded-lg border border-gold/20"><span class="text-[11px] text-gray-400">${half?'Full':'Price'} <strong class="text-gold">₹${full}</strong></span>${btnCtrl(name,'Full',full,cart[name+'|Full']?.qty||0)}</div>
+                </div>
+              </div>
+            </div>`;
+          }).join('')}</div>
+        </div>`;
+      }).join('') || `<p class="text-center text-gray-400 py-10">No items found.</p>`;
+    }
 
-  function upd(name, p, price, d) { const k = name+'|'+p; if (!cart[k]) cart[k] = { name, p, price, qty: 0 }; cart[k].qty += d; if (cart[k].qty <= 0) delete cart[k]; renderMenu(); updateCart(); }
-  function updateCart() {
-    const arr = Object.values(cart), cnt = arr.reduce((s,i)=>s+i.qty,0), tot = arr.reduce((s,i)=>s+i.price*i.qty,0);
-    document.getElementById("nav-cart-count").innerText = cnt; document.getElementById("bar-item-count").innerText = cnt + " Items"; document.getElementById("bar-total-price").innerText = tot; document.getElementById("drawer-total-price").innerText = tot;
-    document.getElementById("bottom-cart-bar").classList.toggle("hidden", cnt === 0);
-    document.getElementById("cart-items-list").innerHTML = arr.length ? arr.map(i => `<div class="bg-obsidian border border-gold/20 rounded-xl p-3 flex justify-between items-center"><div><h5 class="text-sm font-semibold">${i.name}</h5><p class="text-xs text-gold">${i.p} • ₹${i.price} x ${i.qty} = ₹${i.price*i.qty}</p></div><div class="flex items-center gap-2"><button onclick="upd('${i.name.replace(/'/g,"\\'")}','${i.p}',${i.price},-1)" class="w-7 h-7 rounded bg-charcoal text-gold font-bold">-</button><span class="text-sm font-bold">${i.qty}</span><button onclick="upd('${i.name.replace(/'/g,"\\'")}','${i.p}',${i.price},1)" class="w-7 h-7 rounded gold-gradient text-obsidian font-bold">+</button></div></div>`).join('') : `<p class="text-center text-gray-400 py-10 text-sm">Cart is empty.</p>`;
-  }
-  function toggleCart(o) { updateCart(); document.getElementById("cart-modal").classList.toggle("hidden", !o); }
-  function sendWhatsAppOrder() {
-    const arr = Object.values(cart); if (!arr.length) return alert("Cart is empty!");
-    const name = document.getElementById("cust-name").value.trim(), type = document.getElementById("order-type").value, addr = document.getElementById("cust-address").value.trim();
-    if (!name) return alert("Please enter your name."); if (type === "Home Delivery" && !addr) return alert("Please enter delivery address.");
-    let tot = 0; const lines = arr.map((i, idx) => { tot += i.price*i.qty; return `${idx+1}. ${i.name} (${i.p}) x ${i.qty} = ₹${i.price*i.qty}`; }).join('%0A');
-    window.open(`https://wa.me/917870407092?text=*NEW ORDER - ATITHI RESTAURANT*%0A*Customer:* ${encodeURIComponent(name)}%0A*Type:* ${encodeURIComponent(type)}%0A${addr?'*Address:* '+encodeURIComponent(addr)+'%0A':''}----------------%0A${lines}%0A----------------%0A*Grand Total: ₹${tot}*`, '_blank');
-  }
+    function upd(name, p, price, d) {
+      const k = name+'|'+p;
+      if (!cart[k]) cart[k] = { name, p, price, qty: 0 };
+      cart[k].qty += d;
+      if (cart[k].qty <= 0) delete cart[k];
+      renderMenu(); updateCart();
+    }
 
-  renderTabs(); renderMenu();
-</script>
+    function updateCart() {
+      const arr = Object.values(cart);
+      const cnt = arr.reduce((s,i)=>s+i.qty,0), tot = arr.reduce((s,i)=>s+i.price*i.qty,0);
+      document.getElementById("nav-cart-count").innerText = cnt;
+      document.getElementById("bar-item-count").innerText = cnt + " Items";
+      document.getElementById("bar-total-price").innerText = tot;
+      document.getElementById("drawer-total-price").innerText = tot;
+      document.getElementById("bottom-cart-bar").classList.toggle("hidden", cnt === 0);
+      document.getElementById("cart-items-list").innerHTML = arr.length ? arr.map(i => `<div class="bg-obsidian border border-gold/20 rounded-xl p-3 flex justify-between items-center"><div><h5 class="text-sm font-semibold">${i.name}</h5><p class="text-xs text-gold">${i.p} • ₹${i.price} x ${i.qty} = ₹${i.price*i.qty}</p></div><div class="flex items-center gap-2"><button onclick="upd('${i.name.replace(/'/g,"\\'")}','${i.p}',${i.price},-1)" class="w-7 h-7 rounded bg-charcoal text-gold font-bold">-</button><span class="text-sm font-bold">${i.qty}</span><button onclick="upd('${i.name.replace(/'/g,"\\'")}','${i.p}',${i.price},1)" class="w-7 h-7 rounded gold-gradient text-obsidian font-bold">+</button></div></div>`).join('') : `<p class="text-center text-gray-400 py-10 text-sm">Cart is empty.</p>`;
+    }
+
+    function toggleCart(o) { updateCart(); document.getElementById("cart-modal").classList.toggle("hidden", !o); }
+
+    function sendWhatsAppOrder() {
+      const arr = Object.values(cart);
+      if (!arr.length) return alert("Cart is empty!");
+      const name = document.getElementById("cust-name").value.trim();
+      const type = document.getElementById("order-type").value;
+      const addr = document.getElementById("cust-address").value.trim();
+      if (!name) return alert("Please enter your name.");
+      if (type === "Home Delivery" && !addr) return alert("Please enter delivery address.");
+      let tot = 0;
+      const lines = arr.map((i, idx) => { tot += i.price*i.qty; return `${idx+1}. ${i.name} (${i.p}) x ${i.qty} = ₹${i.price*i.qty}`; }).join('%0A');
+      const msg = `*NEW ORDER - ATITHI RESTAURANT*%0A*Customer:* ${encodeURIComponent(name)}%0A*Type:* ${encodeURIComponent(type)}%0A${addr?'*Address:* '+encodeURIComponent(addr)+'%0A':''}----------------%0A${lines}%0A----------------%0A*Grand Total: ₹${tot}*`;
+      window.open(`https://wa.me/917870407092?text=${msg}`, '_blank');
+    }
+
+    renderTabs(); renderMenu();
+  </script>
 </body>
 </html>
