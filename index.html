@@ -353,3 +353,225 @@
       if (n.includes("paneer")) return "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=500&q=80";
       if (n.includes("chowmein") || n.includes("noodle") || n.includes("hakka")) return "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=500&q=80";
       if (n.includes("roll") || n.includes("wrap") || n.includes("shawarma")) return "https
+              if (n.includes("roll") || n.includes("wrap") || n.includes("shawarma")) return "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=500&q=80";
+      if (n.includes("soup")) return "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=500&q=80";
+      if (n.includes("rice")) return "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=500&q=80";
+      if (n.includes("roti") || n.includes("naan") || n.includes("paratha")) return "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=500&q=80";
+      if (n.includes("lollipop") || n.includes("pakoda") || n.includes("65") || n.includes("chilli") || n.includes("manchurian") || n.includes("crispy") || n.includes("popcorn")) return "https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=500&q=80";
+      if (n.includes("chicken") || n.includes("mutton") || n.includes("egg") || n.includes("fish")) return "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=500&q=80";
+      if (n.includes("mushroom") || n.includes("babycorn") || n.includes("aloo") || n.includes("gobi") || n.includes("veg")) return "https://images.unsplash.com/photo-1626776876729-bab4369a5a5a?auto=format&fit=crop&w=500&q=80";
+      return catImg || "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=500&q=80";
+    }
+
+    function loginAdmin() {
+      const pin = prompt("Owner Admin Password dalein:");
+      if (pin === "-2295") {
+        isAdmin = true;
+        document.getElementById("admin-banner").classList.remove("hidden");
+        renderMenu();
+        window.scrollTo({ top: document.getElementById("menu-section").offsetTop - 60, behavior: 'smooth' });
+      } else if (pin !== null) {
+        alert("Galat Password! Kripya sahi Owner Password dalein.");
+      }
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      document.getElementById("admin-banner").classList.add("hidden");
+      renderMenu();
+    }
+
+    function resetMenuDefault() {
+      if (confirm("Kya aap poore menu ko wapas original par reset karna chahte hain?")) {
+        localStorage.removeItem('atithi_menu_v1');
+        M = JSON.parse(JSON.stringify(DEFAULT_M));
+        renderTabs();
+        renderMenu();
+      }
+    }
+
+    function openDishModal(catIdx = null, itemIdx = null) {
+      editTarget = (catIdx !== null && itemIdx !== null) ? { catIdx, itemIdx } : null;
+      uploadedImgData = "";
+      document.getElementById("dish-img-file").value = "";
+      const sel = document.getElementById("dish-cat");
+      sel.innerHTML = M.map((c, idx) => `<option value="${idx}">${c[0]}</option>`).join('');
+
+      if (editTarget) {
+        const item = M[catIdx][3][itemIdx];
+        document.getElementById("dish-modal-title").innerText = "Dish Edit Karein";
+        sel.value = catIdx;
+        document.getElementById("dish-name").value = item[0];
+        document.getElementById("dish-veg").value = item[1];
+        document.getElementById("dish-full").value = item[2];
+        document.getElementById("dish-half").value = item[3] || "";
+        document.getElementById("dish-img-preview").src = item[4] || getAutoDishImage(item[0], M[catIdx][2]);
+      } else {
+        document.getElementById("dish-modal-title").innerText = "Nayi Dish Jodein";
+        document.getElementById("dish-name").value = "";
+        document.getElementById("dish-veg").value = "1";
+        document.getElementById("dish-full").value = "";
+        document.getElementById("dish-half").value = "";
+        previewAutoDishImage();
+      }
+      document.getElementById("dish-modal").classList.remove("hidden");
+    }
+
+    function closeDishModal() {
+      document.getElementById("dish-modal").classList.add("hidden");
+    }
+
+    function previewAutoDishImage() {
+      if (uploadedImgData) return;
+      const catIdx = parseInt(document.getElementById("dish-cat").value || 0);
+      const name = document.getElementById("dish-name").value;
+      document.getElementById("dish-img-preview").src = getAutoDishImage(name, M[catIdx][2]);
+    }
+
+    function handleDishFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        uploadedImgData = ev.target.result;
+        document.getElementById("dish-img-preview").src = uploadedImgData;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveDishItem() {
+      const catIdx = parseInt(document.getElementById("dish-cat").value);
+      const name = document.getElementById("dish-name").value.trim();
+      const isVeg = parseInt(document.getElementById("dish-veg").value);
+      const full = parseInt(document.getElementById("dish-full").value);
+      const half = parseInt(document.getElementById("dish-half").value) || 0;
+
+      if (!name || !full) return alert("Kripya Dish ka naam aur Full price dalein!");
+
+      const finalImg = uploadedImgData || getAutoDishImage(name, M[catIdx][2]);
+      const newEntry = [name, isVeg, full, half, finalImg];
+
+      if (editTarget) {
+        if (editTarget.catIdx === catIdx) {
+          M[catIdx][3][editTarget.itemIdx] = newEntry;
+        } else {
+          M[editTarget.catIdx][3].splice(editTarget.itemIdx, 1);
+          M[catIdx][3].push(newEntry);
+        }
+      } else {
+        M[catIdx][3].unshift(newEntry);
+      }
+
+      saveMenuStore();
+      closeDishModal();
+      renderMenu();
+    }
+
+    function deleteDishItem(catIdx, itemIdx) {
+      const dishName = M[catIdx][3][itemIdx][0];
+      if (confirm(`Kya aap "${dishName}" ko menu se hatana chahte hain?`)) {
+        M[catIdx][3].splice(itemIdx, 1);
+        saveMenuStore();
+        renderMenu();
+      }
+    }
+
+    function renderTabs() {
+      const cats = ["ALL", ...M.map(c => c[0])];
+      document.getElementById("category-tabs").innerHTML = cats.map(c => `<button onclick="activeCat='${c}';renderTabs();renderMenu()" class="whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold ${activeCat===c?'gold-gradient text-obsidian':'glass-card text-gray-300'}">${c}</button>`).join('');
+    }
+
+    function setDiet(d) {
+      diet = d;
+      ['all','veg','nonveg'].forEach(x => {
+        document.getElementById('btn-'+x).className = x===d ? "px-4 py-2 rounded-xl text-xs font-bold bg-gold text-obsidian" : "px-4 py-2 rounded-xl text-xs font-bold border border-gold/30 text-gray-300";
+      });
+      renderMenu();
+    }
+
+    function btnCtrl(name, p, price, qty) {
+      const n = name.replace(/'/g, "\\'");
+      return qty===0 ? `<button onclick="upd('${n}','${p}',${price},1)" class="px-2.5 py-1 rounded-lg bg-gold/20 text-gold hover:bg-gold hover:text-obsidian text-xs font-bold">+ Add</button>`
+        : `<div class="flex items-center gap-2"><button onclick="upd('${n}','${p}',${price},-1)" class="w-6 h-6 rounded bg-gold/20 text-gold font-bold text-xs">-</button><span class="text-xs font-bold">${qty}</span><button onclick="upd('${n}','${p}',${price},1)" class="w-6 h-6 rounded bg-gold text-obsidian font-bold text-xs">+</button></div>`;
+    }
+
+    function renderMenu() {
+      const q = document.getElementById("search-input").value.toLowerCase();
+      document.getElementById("menu-container").innerHTML = M.map(([cat, tag, img, items], catIdx) => {
+        if (activeCat !== "ALL" && activeCat !== cat) return '';
+        const list = items
+          .map((item, itemIdx) => ({ item, itemIdx }))
+          .filter(({ item: [name, isVeg] }) => name.toLowerCase().includes(q) && (diet==='all' || (diet==='veg'&&isVeg===1) || (diet==='nonveg'&&isVeg===0)));
+        if (!list.length) return '';
+        return `<div>
+          <div class="relative rounded-2xl overflow-hidden mb-5 border border-gold/30 h-32 sm:h-40 flex items-end p-4">
+            <img src="${img}" class="absolute inset-0 w-full h-full object-cover opacity-55" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/50 to-transparent"></div>
+            <div class="relative z-10 border-l-4 border-gold pl-3">
+              <h3 class="font-cinzel text-2xl sm:text-3xl font-bold gold-text">${cat}</h3>
+              <p class="text-xs sm:text-sm text-gray-200 italic">${tag}</p>
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3.5">${list.map(({ item: [name, isVeg, full, half, customImg], itemIdx }) => {
+            const dot = isVeg ? `<span class="w-3.5 h-3.5 border border-green-500 flex items-center justify-center shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-green-500"></span></span>` : `<span class="w-3.5 h-3.5 border border-red-500 flex items-center justify-center shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span></span>`;
+            const dishPic = customImg || getAutoDishImage(name, img);
+            const adminBtns = isAdmin ? `<div class="flex items-center gap-1.5 mt-2 pt-2 border-t border-white/10">
+              <button onclick="openDishModal(${catIdx},${itemIdx})" class="px-2.5 py-1 rounded bg-blue-600/30 border border-blue-400/40 text-blue-300 text-[11px] font-bold">✏️ Edit</button>
+              <button onclick="deleteDishItem(${catIdx},${itemIdx})" class="px-2.5 py-1 rounded bg-red-600/30 border border-red-400/40 text-red-300 text-[11px] font-bold">🗑️ Hatayein</button>
+            </div>` : '';
+            return `<div class="glass-card rounded-2xl p-3.5 flex gap-3.5 items-center">
+              <img src="${dishPic}" class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover border border-gold/25 shrink-0" />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 mb-2.5">${dot}<h4 class="font-semibold text-ivory text-sm sm:text-base truncate">${name}</h4></div>
+                <div class="flex flex-wrap items-center gap-2">
+                  ${half?`<div class="flex items-center gap-1.5 bg-obsidian px-2 py-1 rounded-lg border border-gold/20"><span class="text-[11px] text-gray-400">Half <strong class="text-gold">₹${half}</strong></span>${btnCtrl(name,'Half',half,cart[name+'|Half']?.qty||0)}</div>`:''}
+                  <div class="flex items-center gap-1.5 bg-obsidian px-2 py-1 rounded-lg border border-gold/20"><span class="text-[11px] text-gray-400">${half?'Full':'Price'} <strong class="text-gold">₹${full}</strong></span>${btnCtrl(name,'Full',full,cart[name+'|Full']?.qty||0)}</div>
+                </div>
+                ${adminBtns}
+              </div>
+            </div>`;
+          }).join('')}</div>
+        </div>`;
+      }).join('') || `<p class="text-center text-gray-400 py-10">No items found.</p>`;
+    }
+
+    function upd(name, p, price, d) {
+      const k = name+'|'+p;
+      if (!cart[k]) cart[k] = { name, p, price, qty: 0 };
+      cart[k].qty += d;
+      if (cart[k].qty <= 0) delete cart[k];
+      renderMenu(); updateCart();
+    }
+
+    function updateCart() {
+      const arr = Object.values(cart);
+      const cnt = arr.reduce((s,i)=>s+i.qty,0), tot = arr.reduce((s,i)=>s+i.price*i.qty,0);
+      document.getElementById("nav-cart-count").innerText = cnt;
+      document.getElementById("bar-item-count").innerText = cnt + " Items";
+      document.getElementById("bar-total-price").innerText = tot;
+      document.getElementById("drawer-total-price").innerText = tot;
+      document.getElementById("bottom-cart-bar").classList.toggle("hidden", cnt === 0);
+      document.getElementById("cart-items-list").innerHTML = arr.length ? arr.map(i => `<div class="bg-obsidian border border-gold/20 rounded-xl p-3 flex justify-between items-center"><div><h5 class="text-sm font-semibold">${i.name}</h5><p class="text-xs text-gold">${i.p} • ₹${i.price} x ${i.qty} = ₹${i.price*i.qty}</p></div><div class="flex items-center gap-2"><button onclick="upd('${i.name.replace(/'/g,"\\'")}','${i.p}',${i.price},-1)" class="w-7 h-7 rounded bg-charcoal text-gold font-bold">-</button><span class="text-sm font-bold">${i.qty}</span><button onclick="upd('${i.name.replace(/'/g,"\\'")}','${i.p}',${i.price},1)" class="w-7 h-7 rounded gold-gradient text-obsidian font-bold">+</button></div></div>`).join('') : `<p class="text-center text-gray-400 py-10 text-sm">Cart is empty.</p>`;
+    }
+
+    function toggleCart(o) { updateCart(); document.getElementById("cart-modal").classList.toggle("hidden", !o); }
+
+    function sendWhatsAppOrder() {
+      const arr = Object.values(cart);
+      if (!arr.length) return alert("Cart is empty!");
+      const name = document.getElementById("cust-name").value.trim();
+      const type = document.getElementById("order-type").value;
+      const addr = document.getElementById("cust-address").value.trim();
+      if (!name) return alert("Please enter your name.");
+      if (type === "Home Delivery" && !addr) return alert("Please enter delivery address.");
+      let tot = 0;
+      const lines = arr.map((i, idx) => { tot += i.price*i.qty; return `${idx+1}. ${i.name} (${i.p}) x ${i.qty} = ₹${i.price*i.qty}`; }).join('%0A');
+      const msg = `*NEW ORDER - ATITHI RESTAURANT*%0A*Customer:* ${encodeURIComponent(name)}%0A*Type:* ${encodeURIComponent(type)}%0A${addr?'*Address:* '+encodeURIComponent(addr)+'%0A':''}----------------%0A${lines}%0A----------------%0A*Grand Total: ₹${tot}*`;
+      window.open(`https://wa.me/917870407092?text=${msg}`, '_blank');
+    }
+
+    renderTabs(); renderMenu();
+  </script>
+</body>
+</html>
+
