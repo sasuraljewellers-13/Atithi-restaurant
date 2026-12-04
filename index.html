@@ -201,6 +201,68 @@
        📍 Google Maps Par Rasta Dekhein
     </a>
   </section>
+    <!-- OWNER ADMIN PANEL (Paste just before </body>) -->
+<div class="text-center pb-10">
+  <button onclick="openAdminBox()" class="text-xs text-gray-500 hover:text-gold px-4 py-2 rounded-full border border-white/10">🔒 Owner Admin Login</button>
+</div>
+
+<div id="admin-box" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/85">
+  <div class="w-full max-w-md bg-charcoal border border-gold/40 rounded-2xl p-5 space-y-3 text-ivory">
+    <div class="flex justify-between items-center border-b border-gold/20 pb-2">
+      <h3 class="font-cinzel text-lg font-bold gold-text">Owner Menu Control</h3>
+      <button onclick="document.getElementById('admin-box').classList.add('hidden')" class="text-gold font-bold">✕</button>
+    </div>
+    <select id="adm-cat" class="w-full bg-obsidian border border-gold/30 rounded-xl px-3 py-2 text-sm"></select>
+    <input type="text" id="adm-name" placeholder="Nayi Dish Ka Naam (Photo apne aap judegi)" class="w-full bg-obsidian border border-gold/30 rounded-xl px-3 py-2 text-sm" />
+    <div class="grid grid-cols-3 gap-2">
+      <select id="adm-veg" class="bg-obsidian border border-gold/30 rounded-xl px-2 py-2 text-xs"><option value="1">🟢 Veg</option><option value="0">🔴 Non-Veg</option></select>
+      <input type="number" id="adm-full" placeholder="Full ₹ *" class="bg-obsidian border border-gold/30 rounded-xl px-3 py-2 text-sm" />
+      <input type="number" id="adm-half" placeholder="Half ₹" class="bg-obsidian border border-gold/30 rounded-xl px-3 py-2 text-sm" />
+    </div>
+    <button onclick="addNewDish()" class="w-full py-2.5 rounded-xl gold-gradient text-obsidian font-extrabold text-sm">+ Dish Jodein</button>
+    <div class="border-t border-white/10 pt-2">
+      <p class="text-xs text-gray-400 mb-1.5">Kisi Dish Ko Hatane Ke Liye Click Karein:</p>
+      <div id="adm-del-list" class="max-h-40 overflow-y-auto space-y-1 text-xs"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function(){
+    const saved = localStorage.getItem('atithi_extra_dishes');
+    if (saved && typeof M !== 'undefined') {
+      JSON.parse(saved).forEach(d => { if (M[d.c]) M[d.c][3].unshift([d.n, d.v, d.f, d.h]); });
+      renderMenu();
+    }
+  })();
+
+  function openAdminBox() {
+    if (prompt("Owner Password dalein:") !== "-2295") return alert("Galat Password!");
+    document.getElementById("adm-cat").innerHTML = M.map((c, i) => `<option value="${i}">${c[0]}</option>`).join('');
+    refreshDelList();
+    document.getElementById("admin-box").classList.remove("hidden");
+  }
+
+  function refreshDelList() {
+    let html = "";
+    M.forEach((c, ci) => c[3].forEach((it, ii) => {
+      html += `<div class="flex justify-between items-center bg-obsidian px-2.5 py-1.5 rounded"><span>${it[0]} (₹${it[2]})</span><button onclick="M[${ci}][3].splice(${ii},1);renderMenu();refreshDelList();" class="text-red-400 font-bold">🗑️ Hatayein</button></div>`;
+    }));
+    document.getElementById("adm-del-list").innerHTML = html;
+  }
+
+  function addNewDish() {
+    const c = +document.getElementById("adm-cat").value, n = document.getElementById("adm-name").value.trim(), v = +document.getElementById("adm-veg").value, f = +document.getElementById("adm-full").value, h = +document.getElementById("adm-half").value || 0;
+    if (!n || !f) return alert("Dish ka naam aur Full price dalein!");
+    M[c][3].unshift([n, v, f, h]);
+    const list = JSON.parse(localStorage.getItem('atithi_extra_dishes') || '[]');
+    list.push({c, n, v, f, h});
+    localStorage.setItem('atithi_extra_dishes', JSON.stringify(list));
+    document.getElementById("adm-name").value = ""; document.getElementById("adm-full").value = ""; document.getElementById("adm-half").value = "";
+    renderMenu(); refreshDelList(); alert("✅ Dish jud gayi!");
+  }
+</script>
+
 
 </body>
 </html>
